@@ -1,40 +1,42 @@
 ---
-name: verified-daily-briefing
-description: Produce a daily briefing that never passes off old news as new. Verify every item against its original event date, dedupe against all previous issues, and publish a short issue rather than padding with unverified items. Use for any recurring news, industry, company, model, pricing, or personnel briefing.
+name: date-check-lite
+description: Stop a briefing agent from passing off old news as new. Verify every item against its original event date before publishing. Use for any recurring news, industry, company, model, pricing, or personnel briefing. Lite version — core date-verification rule only.
 ---
 
-# Verified Daily Briefing
+# Date-Check (Lite)
 
-## Collect candidates
+One hard rule: **no item is published until its original event date is
+verified.**
 
-- Search by entity and by change type for the briefing's scope and time window.
-- Treat every date in a search result as an unverified claim. Never publish an item on the strength of a search snippet alone.
-- Keep the candidate list small and factual. Prefer dropping a weak item over publishing a doubtful one.
-- Keep an unconfirmed report only when its date is verified, and label it unconfirmed in the item itself.
+## The rule
 
-## Verify each item against its original date
+- Treat every date in a search result as an unverified claim. Never publish
+  an item on the strength of a search snippet alone.
+- Open each linked source and read the publication date shown on the page
+  itself.
+- Follow a repost, roundup, or aggregator link back to the original
+  announcement or the vendor's official post. Use the original event date
+  as the item date.
+- Keep an item only when its original event date falls inside the briefing
+  window for this run.
+- Drop anniversary retrospectives and "one year since" pieces, even when a
+  reprint carries a current date.
+- Drop an item when the original date is outside the window, when the
+  source gives no date, or when sources disagree and no primary source
+  settles the date.
+- Record the original date and source for every kept item before publishing
+  anything.
 
-- Open each linked source and read the publication date shown on the page itself.
-- Follow a repost, roundup, or aggregator link back to the original announcement or the vendor's official post. Use the original event date as the item date.
-- Keep an item only when its original event date falls inside the briefing window for this run.
-- Drop anniversary retrospectives and "one year since" pieces, even when a reprint carries a current date.
-- Drop an item when the original date is outside the window, when the source gives no date, or when sources disagree and no primary source settles the date.
-- Record the original date and source for every kept item before publishing anything.
+## Why
 
-## Dedupe against all previous issues
+Search indexes reprint, roundups recycle, and anniversary pieces are
+re-dated. An agent that trusts snippet dates will eventually ship a
+year-old announcement as breaking news. Verifying against the original
+date is the cheapest check that prevents it.
 
-- Compare each candidate against every previous issue in the archive, not only the last one.
-- Drop repeats. Mark a genuine follow-up with its new stage and its date, so a reader can tell what actually changed today.
-- An event first reported earlier and merely confirmed today is a follow-up, not a new event. Say so.
+---
 
-## Publish only what survived
-
-- Publish the verified items only. A short issue, or an empty issue with a one-line explanation, beats a padded one.
-- Never fill a category to make the briefing look complete.
-- After publishing, confirm the new issue is the latest one before telling the reader it is live.
-- Send the reader short points drawn only from verified items; keep the full text in the archive.
-
-## Correct in the open
-
-- When an error is found after publishing, tell the reader at once, name the items to withdraw, and publish a corrected issue.
-- Record the failure reason in the briefing's own rules so the same class of error is checked for next time.
+Lite version. The full version adds archive-wide dedupe, follow-up
+labelling, a publish gate, and a correction loop that writes failures
+back into its own rules:
+https://www.creem.io/product/prod_5CZ6juMm0gcBYBx9ZELz7M
